@@ -6,6 +6,11 @@
 
 > 上图为设计阶段的玻璃风格预览（示例数据）。仓库内还保留了从四套布局探索到三套玻璃风格的完整静态设计稿，见 [docs/](docs/index.html)。
 
+## 立即下载
+
+- **[⬇ 下载 Windows 版（ZIP，约 151 MB）](https://github.com/UP-William/xiaoxiao-desktop/releases/latest/download/xiaoxiao-desktop-v2.0.0-win32-x64.zip)**
+- [应用商店式下载页](https://up-william.github.io/xiaoxiao-desktop/download.html)：版本、大小、校验值、安装步骤
+- [GitHub Release 页面](https://github.com/UP-William/xiaoxiao-desktop/releases/latest)
 ## 功能
 
 - **程序使用时长**：按前台活跃程序统计当日使用时长，系统空闲时自动暂停计时；默认保留最近 180 天数据。
