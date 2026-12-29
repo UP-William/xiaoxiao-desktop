@@ -55,7 +55,7 @@ docs/                   静态界面设计稿与截图（可用于 GitHub Pages�
 
 ## 下载使用
 
-- 在 [Releases](https://github.com/UP-William/xiaoxiao-desktop/releases/latest) 下载 `小小桌面-v2.0.0-win32-x64.zip`。
+- 在 [Releases](https://github.com/UP-William/xiaoxiao-desktop/releases/latest) 下载 `xiaoxiao-desktop-v2.0.0-win32-x64.zip`。
 - 解压后运行 `小小桌面.exe`（免安装，绿色版）。
 - 首次运行后建议在 Windows 设置中确认开机启动项，或在开始菜单中右键把“小小桌面”固定到任务栏。
 - 数据目录可在“设置 → 软件头像”等界面中按主题调整；卸载时可一并删除 `%APPDATA%\小小桌面\`。
@@ -103,6 +103,8 @@ npm run package
 - 重新生成图标：`scripts/generate-icon.py`（需要 Python 3、Pillow、NumPy）。
 
 ## 设计稿
+
+在线设计稿：[https://up-william.github.io/xiaoxiao-desktop/](https://up-william.github.io/xiaoxiao-desktop/)
 
 `docs/` 是最初布局探索的可直接打开静态站点：4 套布局（经典双栏 / 方形聚光 / 贴边竖栏 / 迷你伸缩）和后续 3 套玻璃风格（清透 / 奶油 / 虹彩）。本地可通过以下方式查看：
 
