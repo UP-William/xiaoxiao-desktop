@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>下载小小桌面 · Windows 桌面小组件</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #141a26;
+      --muted: #627086;
+      --line: rgba(255, 255, 255, 0.72);
+      --blue: #0a84ff;
+      --blue-ink: #ffffff;
+      --card: rgba(255, 255, 255, 0.62);
+      --radius: 30px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      background:
+        radial-gradient(900px 500px at 8% 5%, rgba(120, 177, 255, 0.46), transparent 64%),
+        radial-gradient(900px 560px at 94% 8%, rgba(255, 187, 216, 0.48), transparent 62%),
+        radial-gradient(820px 620px at 76% 88%, rgba(255, 224, 165, 0.52), transparent 68%),
+        linear-gradient(135deg, #eff5ff 0%, #f8f3ff 48%, #fff8ed 100%);
+      background-attachment: fixed;
+    }
+    a { color: inherit; }
+    .page { width: min(1140px, calc(100% - 36px)); margin: 0 auto; padding: 26px 0 40px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 48px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 8px 18px rgba(56, 92, 222, 0.22); }
+    .brand small { margin-left: 4px; color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: 0.05em; }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav a { padding: 8px 13px; border-radius: 999px; color: #344158; font-size: 13px; text-decoration: none; background: rgba(255,255,255,0.44); border: 1px solid rgba(255,255,255,0.62); }
+    .nav a:hover { background: rgba(255,255,255,0.8); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(290px, 0.7fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .intro { padding: 12px 6px 12px 4px; }
+    .eyebrow { margin: 0 0 12px; color: #1e64d8; font-size: 13px; font-weight: 700; letter-spacing: 0.13em; }
+    h1 { margin: 0 0 14px; font-size: clamp(46px, 7vw, 76px); line-height: 1.03; letter-spacing: -0.055em; }
+    .lead { max-width: 630px; margin: 0; color: #39465b; font-size: 17px; line-height: 1.72; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .chips li { padding: 7px 12px; border: 1px solid rgba(255,255,255,0.72); border-radius: 999px; color: #33435b; font-size: 12px; background: rgba(255,255,255,0.43); }
+    .card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: 0 26px 70px rgba(54, 77, 136, 0.13), inset 0 1px 0 rgba(255,255,255,0.8); backdrop-filter: blur(30px) saturate(150%); -webkit-backdrop-filter: blur(30px) saturate(150%); }
+    .download-card { padding: 28px; text-align: center; }
+    .download-icon { display: block; width: 78px; height: 78px; margin: 0 auto 15px; border-radius: 20px; box-shadow: 0 16px 32px rgba(48, 82, 205, 0.25); }
+    .download-card h2 { margin: 0 0 5px; font-size: 23px; letter-spacing: -0.03em; }
+    .download-card .version { margin: 0; color: var(--muted); font-size: 12px; }
+    .download-button { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 21px 0 11px; padding: 15px 17px; border-radius: 17px; background: var(--blue); color: var(--blue-ink); font-size: 16px; font-weight: 700; text-decoration: none; box-shadow: 0 12px 28px rgba(10, 132, 255, 0.34); }
+    .download-button:hover { background: #0073e6; }
+    .meta { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .sub-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; font-size: 12px; }
+    .sub-links a { color: #1e64d8; text-decoration: none; }
+    .sub-links a:hover { text-decoration: underline; }
+    .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 46px 0 16px; }
+    .section-title h2 { margin: 0; font-size: 26px; letter-spacing: -0.035em; }
+    .section-title p { margin: 0; color: var(--muted); font-size: 12px; }
+    .info-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; }
+    .info-card { padding: 24px 26px; }
+    .info-card h3 { margin: 0 0 14px; font-size: 16px; }
+    dl.info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 20px; margin: 0; }
+    dt { color: var(--muted); font-size: 11px; }
+    dd { margin: 3px 0 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+    .features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .feature { padding: 22px 20px; }
+    .feature .num { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; margin-bottom: 14px; border-radius: 9px; background: rgba(10,132,255,0.14); color: #1466dc; font-size: 12px; font-weight: 750; }
+    .feature h3 { margin: 0 0 7px; font-size: 15px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .step { padding: 20px 22px; }
+    .step strong { display: block; margin-bottom: 7px; font-size: 14px; }
+    .step span { color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .preview { overflow: hidden; padding: 14px; }
+    .preview img { display: block; width: 100%; height: auto; border-radius: 20px; }
+    .sha { margin: 10px 0 0; padding: 13px 15px; border-radius: 14px; background: rgba(20, 26, 38, 0.06); color: #3d4a5e; font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
+    footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 34px 4px 4px; color: var(--muted); font-size: 12px; }
+    footer a { color: #1e64d8; text-decoration: none; }
+    @media (max-width: 850px) {
+      .topbar { align-items: flex-start; flex-direction: column; margin-bottom: 28px; }
+      .nav { justify-content: flex-start; }
+      .hero, .info-grid { grid-template-columns: 1fr; }
+      .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns: 1fr; }
+      .page { width: min(100% - 26px, 680px); padding-top: 18px; }
+      .intro { padding-left: 2px; }
+    }
+    @media (max-width: 460px) {
+      .features { grid-template-columns: 1fr; }
+      dl.info { grid-template-columns: 1fr; }
+      .download-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <img src="assets/app-icon.png" alt="">
+        <span>小小桌面</span>
+        <small>XIAOXIAO DESKTOP</small>
+      </a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="index.html">界面设计稿</a>
+        <a href="https://github.com/UP-William/xiaoxiao-desktop/releases/tag/v2.0.0">Release 说明</a>
+        <a href="https://github.com/UP-William/xiaoxiao-desktop">GitHub 仓库</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="app-title">
+        <div class="intro">
+          <p class="eyebrow">效率 · Windows 桌面小组件</p>
+          <h1 id="app-title">小小桌面</h1>
+          <p class="lead">记录前台程序的使用时长，回看最近 7 天；把内存、CPU、GPU、磁盘状态放在桌面一角。三套玻璃风格、悬停展开、左右贴边，安静地待在桌面边缘。</p>
+          <ul class="chips" aria-label="特性标签">
+            <li>使用时长与 7 天回顾</li>
+            <li>系统状态监控</li>
+            <li>玻璃主题 / 自定义头像</li>
+            <li>左右贴边收纳</li>
+            <li>本地数据 · 无需联网</li>
+          </ul>
+        </div>
+
+        <div class="card download-card">
+          <img class="download-icon" src="assets/app-icon.png" alt="小小桌面应用图标">
+          <h2>Windows 免安装版</h2>
+          <p class="version">版本 v2.0.0 · Windows 10 / 11 x64</p>
+          <a class="download-button" href="https://github.com/UP-William/xiaoxiao-desktop/releases/latest/download/xiaoxiao-desktop-v2.0.0-win32-x64.zip">⬇ 下载 Windows 版 · 151 MB</a>
+          <p class="meta">ZIP 格式 · 解压后双击 小小桌面.exe 即可使用<br>不需要管理员权限，不包含捆绑软件</p>
+          <div class="sub-links">
+            <a href="https://github.com/UP-William/xiaoxiao-desktop/releases/latest">查看 Release 页面</a>
+            <a href="https://github.com/UP-William/xiaoxiao-desktop/releases/latest/download/xiaoxiao-desktop-v2.0.0-win32-x64.zip.sha256">下载 SHA-256 校验文件</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-title">
+        <h2>应用信息</h2>
+        <p>下载前请确认系统版本</p>
+      </div>
+      <section class="info-grid" aria-label="应用信息">
+        <div class="card info-card">
+          <h3>小小桌面 v2.0.0</h3>
+          <dl class="info">
+            <div><dt>开发者</dt><dd>UP-William</dd></div>
+            <div><dt>类别</dt><dd>效率 / 桌面工具</dd></div>
+            <div><dt>系统要求</dt><dd>Windows 10 或 Windows 11 · x64</dd></div>
+            <div><dt>界面语言</dt><dd>简体中文</dd></div>
+            <div><dt>安装方式</dt><dd>免安装 ZIP</dd></div>
+            <div><dt>文件大小</dt><dd>约 151 MB</dd></div>
+            <div><dt>发布日期</dt><dd>2026-12-29</dd></div>
+            <div><dt>数据位置</dt><dd>%APPDATA%\\小小桌面</dd></div>
+          </dl>
+        </div>
+        <div class="card info-card">
+          <h3>文件校验</h3>
+          <p class="meta">下载完成后可核对 SHA-256，或下载同名 .sha256 文件。</p>
+          <p class="sha" aria-label="ZIP 文件的 SHA-256">698D74E4CF817482632AF0A1349482885251F5C426107703C1F61BD50374108E</p>
+          <p class="meta" style="margin-top: 14px;">文件：xiaoxiao-desktop-v2.0.0-win32-x64.zip<br>大小：158,671,307 字节</p>
+        </div>
+      </section>
+
+      <div class="section-title">
+        <h2>安装只需要三步</h2>
+        <p>免安装绿色版</p>
+      </div>
+      <section class="steps" aria-label="安装步骤">
+        <div class="card step"><strong>1. 下载 ZIP</strong><span>点击上方“下载 Windows 版”，约 151 MB。</span></div>
+        <div class="card step"><strong>2. 解压</strong><span>右键压缩包 → 全部解压缩，得到“小小桌面”文件夹。</span></div>
+        <div class="card step"><strong>3. 运行</strong><span>双击文件夹中的 小小桌面.exe。首次运行如遇 SmartScreen 提示，请选择“更多信息 → 仍要运行”。</span></div>
+      </section>
+
+      <div class="section-title">
+        <h2>功能亮点</h2>
+        <p>桌面上的轻量状态面板</p>
+      </div>
+      <section class="features" aria-label="功能亮点">
+        <article class="card feature"><span class="num">01</span><h3>今日使用</h3><p>统计前台活跃程序，空闲自动暂停；当日记忆保存在本机。</p></article>
+        <article class="card feature"><span class="num">02</span><h3>7 天对比</h3><p>七日均值、周总时长与单日最高，一眼看清节奏。</p></article>
+        <article class="card feature"><span class="num">03</span><h3>系统状态</h3><p>内存占用、CPU、GPU 与磁盘占用，一键快速优化内存。</p></article>
+        <article class="card feature"><span class="num">04</span><h3>玻璃外观</h3><p>清透、奶油、虹彩三套主题；颜色、透明度、头像都可调。</p></article>
+      </section>
+
+      <div class="section-title">
+        <h2>界面预览</h2>
+        <p><a href="index.html" style="color: #1e64d8; text-decoration: none;">查看全部设计稿 →</a></p>
+      </div>
+      <section class="card preview" aria-label="界面预览">
+        <img src="glass/screenshots/gallery.png" alt="小小桌面三套玻璃风格设计预览">
+      </section>
+    </main>
+
+    <footer>
+      <span>小小桌面 · 你的时间与系统状态，安安静静放在桌面一角。</span>
+      <span><a href="https://github.com/UP-William/xiaoxiao-desktop">GitHub 源码</a> · <a href="https://github.com/UP-William/xiaoxiao-desktop/issues">问题反馈</a></span>
+    </footer>
+  </div>
+</body>
+</html>
