@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>程序小桌面 · D 玻璃方案</title>
+  <link rel="stylesheet" href="../assets/demo.css">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body class="gh-page">
+  <div class="gh-shell">
+    <header class="gh-top">
+      <a class="gh-brand" href="../index.html" title="返回第一轮布局总览">
+        <span class="gh-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5.2" y="5.2" width="5.4" height="5.4" rx="1.5"></rect>
+            <rect x="13.4" y="5.2" width="5.4" height="5.4" rx="1.5"></rect>
+            <rect x="5.2" y="13.4" width="5.4" height="5.4" rx="1.5"></rect>
+            <rect x="13.4" y="13.4" width="5.4" height="5.4" rx="1.5"></rect>
+          </svg>
+        </span>
+        <span>程序小桌面</span>
+        <span class="gh-brand-sub">Glass Studies</span>
+      </a>
+      <div class="gh-top-actions">
+        <span class="gh-chip"><span class="gh-dot" aria-hidden="true"></span>D · 玻璃方案 · 3 款待选</span>
+        <a class="gh-top-link" href="../index.html">← 第一轮布局 A–D</a>
+      </div>
+    </header>
+
+    <section class="gh-hero" aria-labelledby="gh-hero-title">
+      <div>
+        <p class="gh-eyebrow">D 方案细化 · 3 个新 Demo</p>
+        <h1 id="gh-hero-title">把高度收下来，<br><span>选一种玻璃质地。</span></h1>
+        <p class="gh-desc">
+          基于你选的 D 迷你伸缩，做了三款玻璃版本：最大化 720×280、缩小化 460×60，宽度不变。
+          顶部切换“运行 / 7 天 / 设置”三个界面，右侧系统指标常驻；设置页里可以实时调玻璃颜色与透明度。
+        </p>
+        <div class="gh-chips" aria-label="共同规格">
+          <span class="gh-chip">最大化 720 × 280</span>
+          <span class="gh-chip">缩小化 460 × 60</span>
+          <span class="gh-chip">运行 / 7 天 / 设置</span>
+          <span class="gh-chip">右侧指标常驻</span>
+          <span class="gh-chip">玻璃颜色 / 透明度可调</span>
+        </div>
+      </div>
+
+      <aside class="gh-pick" aria-labelledby="gh-pick-title">
+        <p class="gh-pick-title" id="gh-pick-title">一眼选</p>
+        <ul class="gh-pick-list">
+          <li class="gh-pick-row" style="--swatch:#7aa7ff">
+            <span class="gh-pick-swatch" aria-hidden="true"></span>
+            <b>D1 · 清透</b>
+            <span>轻而透，背景色透进来</span>
+          </li>
+          <li class="gh-pick-row" style="--swatch:#ffbe85">
+            <span class="gh-pick-swatch" aria-hidden="true"></span>
+            <b>D2 · 奶油</b>
+            <span>柔雾暖白，字最稳</span>
+          </li>
+          <li class="gh-pick-row" style="--swatch:#b6a0ff">
+            <span class="gh-pick-swatch" aria-hidden="true"></span>
+            <b>D3 · 虹彩</b>
+            <span>棱镜边缘，更亮眼</span>
+          </li>
+        </ul>
+        <p class="gh-pick-note">
+          回复 <b>D1 / D2 / D3</b>，或直接说想调的颜色；我再按你选的那版做真实 Windows 程序。
+        </p>
+      </aside>
+    </section>
+
+    <section aria-labelledby="gh-glass-title">
+      <div class="gh-section-head">
+        <h2 id="gh-glass-title">三种玻璃质地</h2>
+        <p>点“最大化 / 缩小化”只切换预览；点预览图打开对应交互 Demo</p>
+      </div>
+      <div class="gh-grid">
+        <article class="gh-card" style="--card-a:#6ea8ff;--card-b:#3e7bf0;--tint:#7aa7ff">
+          <header class="gh-card-head">
+            <div class="gh-card-id">
+              <span class="gh-letter" aria-hidden="true">D1</span>
+              <div>
+                <h3 class="gh-card-title">清透玻璃</h3>
+                <p class="gh-card-sub">Clear Glass · 轻而透</p>
+              </div>
+            </div>
+            <span class="gh-size">720 × 280 ↔ 460 × 60</span>
+          </header>
+          <div class="gh-shot" data-shot data-max-src="screenshots/d1-run.png" data-min-src="screenshots/d1-compact.png" data-max-href="d1-crystal.html" data-min-href="d1-crystal.html?compact=1">
+            <a class="gh-shot-link" href="d1-crystal.html" aria-label="打开 D1 清透玻璃交互 Demo">
+              <img src="screenshots/d1-run.png" alt="D1 清透玻璃最大化界面：左侧程序使用列表，右侧内存环与系统指标" decoding="async">
+              <span class="gh-shot-hint">打开交互 Demo →</span>
+            </a>
+          </div>
+          <div class="gh-shot-toggle" role="group" aria-label="D1 预览状态">
+            <button type="button" data-preview="max" class="is-active" aria-pressed="true">最大化</button>
+            <button type="button" data-preview="min" aria-pressed="false">缩小化</button>
+          </div>
+          <p class="gh-desc">
+            清透蓝调，玻璃最轻最薄，背景颜色会透进来；默认冰蓝，适合日常挂在桌面。
+            设置页可调玻璃颜色与透明度。
+          </p>
+          <div class="gh-foot">
+            <span class="gh-tint"><i aria-hidden="true"></i>默认冰蓝 #7AA7FF</span>
+            <a class="gh-open" href="d1-crystal.html">打开 D1 →</a>
+          </div>
+        </article>
+
+        <article class="gh-card" style="--card-a:#ffc18a;--card-b:#d17c36;--tint:#ffbe85">
+          <header class="gh-card-head">
+            <div class="gh-card-id">
+              <span class="gh-letter" aria-hidden="true">D2</span>
+              <div>
+                <h3 class="gh-card-title">柔雾奶油</h3>
+                <p class="gh-card-sub">Cream Glass · 柔雾暖白</p>
+              </div>
+            </div>
+            <span class="gh-size">720 × 280 ↔ 460 × 60</span>
+          </header>
+          <div class="gh-shot" data-shot data-max-src="screenshots/d2-run.png" data-min-src="screenshots/d2-compact.png" data-max-href="d2-cream.html" data-min-href="d2-cream.html?compact=1">
+            <a class="gh-shot-link" href="d2-cream.html" aria-label="打开 D2 柔雾奶油交互 Demo">
+              <img src="screenshots/d2-run.png" alt="D2 柔雾奶油最大化界面：暖白玻璃，右侧橙色内存环与系统指标" decoding="async">
+              <span class="gh-shot-hint">打开交互 Demo →</span>
+            </a>
+          </div>
+          <div class="gh-shot-toggle" role="group" aria-label="D2 预览状态">
+            <button type="button" data-preview="max" class="is-active" aria-pressed="true">最大化</button>
+            <button type="button" data-preview="min" aria-pressed="false">缩小化</button>
+          </div>
+          <p class="gh-desc">
+            磨砂更柔和，奶油暖白底色让文字与指标更稳；默认蜜桃，适合浅色或暖色壁纸。
+            设置页同样可改玻璃颜色与透明度。
+          </p>
+          <div class="gh-foot">
+            <span class="gh-tint"><i aria-hidden="true"></i>默认蜜桃 #FFBE85</span>
+            <a class="gh-open" href="d2-cream.html">打开 D2 →</a>
+          </div>
+        </article>
+
+        <article class="gh-card" style="--card-a:#c7a6ff;--card-b:#7a4ae8;--tint:#b6a0ff">
+          <header class="gh-card-head">
+            <div class="gh-card-id">
+              <span class="gh-letter" aria-hidden="true">D3</span>
+              <div>
+                <h3 class="gh-card-title">虹彩玻璃</h3>
+                <p class="gh-card-sub">Iridescent Glass · 棱镜边缘</p>
+              </div>
+            </div>
+            <span class="gh-size">720 × 280 ↔ 460 × 60</span>
+          </header>
+          <div class="gh-shot" data-shot data-max-src="screenshots/d3-run.png" data-min-src="screenshots/d3-compact.png" data-max-href="d3-aurora.html" data-min-href="d3-aurora.html?compact=1">
+            <a class="gh-shot-link" href="d3-aurora.html" aria-label="打开 D3 虹彩玻璃交互 Demo">
+              <img src="screenshots/d3-run.png" alt="D3 虹彩玻璃最大化界面：淡紫玻璃与棱镜边缘，右侧紫色内存环" decoding="async">
+              <span class="gh-shot-hint">打开交互 Demo →</span>
+            </a>
+          </div>
+          <div class="gh-shot-toggle" role="group" aria-label="D3 预览状态">
+            <button type="button" data-preview="max" class="is-active" aria-pressed="true">最大化</button>
+            <button type="button" data-preview="min" aria-pressed="false">缩小化</button>
+          </div>
+          <p class="gh-desc">
+            边缘带一点棱镜虹彩，紫色调更有未来感；默认鸢尾紫，适合彩色壁纸。
+            设置页可改成其他玻璃颜色与透明度。
+          </p>
+          <div class="gh-foot">
+            <span class="gh-tint"><i aria-hidden="true"></i>默认鸢尾紫 #B6A0FF</span>
+            <a class="gh-open" href="d3-aurora.html">打开 D3 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="gh-tabs-title">
+      <div class="gh-section-head">
+        <h2 id="gh-tabs-title">三个界面，都在 280 的高度里</h2>
+        <p>以 D1 清透玻璃为例；点开可进入对应标签</p>
+      </div>
+      <div class="gh-tabs-grid">
+        <a class="gh-tab-card" href="d1-crystal.html">
+          <div class="gh-tab-shot">
+            <img src="screenshots/d1-run.png" alt="运行界面：程序列表、右侧内存与系统指标" decoding="async">
+            <span class="gh-tab-label">运行</span>
+          </div>
+          <div class="gh-tab-caption">
+            <strong>运行界面</strong>
+            <span>程序列表 + 右侧指标</span>
+          </div>
+        </a>
+        <a class="gh-tab-card" href="d1-crystal.html?tab=week">
+          <div class="gh-tab-shot">
+            <img src="screenshots/d1-week.png" alt="过去 7 天记忆界面：7 日使用柱状图与本周统计" decoding="async">
+            <span class="gh-tab-label">7 天</span>
+          </div>
+          <div class="gh-tab-caption">
+            <strong>过去 7 天记忆</strong>
+            <span>7 日对比 + 日均 / 最高</span>
+          </div>
+        </a>
+        <a class="gh-tab-card" href="d1-crystal.html?tab=settings">
+          <div class="gh-tab-shot">
+            <img src="screenshots/d1-settings.png" alt="设置界面：玻璃颜色、透明度、自定义颜色与窗口置顶" decoding="async">
+            <span class="gh-tab-label">设置</span>
+          </div>
+          <div class="gh-tab-caption">
+            <strong>设置界面</strong>
+            <span>颜色 / 透明度 / 置顶</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="gh-footer">
+      <p>
+        三个方案均为前端交互演示：程序数据、内存 / CPU / GPU / 磁盘数值与“优化内存”结果为模拟值，
+        用于确认布局、玻璃质感与交互；选定方案后再接入真实 Windows 采集与优化能力。
+        完整功能包含当日记忆、7 日使用对比、右侧系统指标与快速优化内存按钮。
+      </p>
+      <a href="../index.html">← 回看第一轮 A–D 布局</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.gh-card').forEach((card) => {
+        const shot = card.querySelector('[data-shot]');
+        if (!shot) return;
+        const image = shot.querySelector('img');
+        const link = shot.querySelector('a');
+        if (!image || !link) return;
+        const buttons = Array.from(card.querySelectorAll('.gh-shot-toggle [data-preview]'));
+
+        buttons.forEach((button) => {
+          button.addEventListener('click', () => {
+            const mode = button.dataset.preview === 'min' ? 'min' : 'max';
+            image.src = shot.dataset[mode + 'Src'];
+            link.href = shot.dataset[mode + 'Href'];
+            buttons.forEach((item) => {
+              const active = item === button;
+              item.classList.toggle('is-active', active);
+              item.setAttribute('aria-pressed', String(active));
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

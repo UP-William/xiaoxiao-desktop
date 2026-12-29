@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方案 C · 贴边竖栏 | 程序小桌面</title>
+  <script>if (new URLSearchParams(location.search).has('bare')) document.documentElement.classList.add('bare');</script>
+  <link rel="stylesheet" href="assets/demo.css">
+  <style>
+    .layout-c .widget-c {
+      --w: 360px;
+      --h: 660px;
+    }
+
+    .layout-c .c-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+      overflow: auto;
+      padding: 4px 18px 16px;
+      scrollbar-width: none;
+    }
+
+    .layout-c .c-body::-webkit-scrollbar {
+      display: none;
+    }
+
+    .layout-c .c-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 62px;
+      padding: 2px 2px 0;
+    }
+
+    .layout-c .c-hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .layout-c .c-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-2);
+      font-size: 10.5px;
+      line-height: 1.2;
+    }
+
+    .layout-c .c-total {
+      display: flex;
+      align-items: baseline;
+      margin-top: 1px;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .layout-c .c-unit {
+      margin: 0 7px 0 3px;
+      color: var(--ink-2);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .layout-c .c-unit:last-child {
+      margin-right: 0;
+    }
+
+    .layout-c .c-memory {
+      --ring-size: 62px;
+      flex: none;
+    }
+
+    .layout-c .c-apps .app-row.slim {
+      grid-template-columns: 24px minmax(0, 1fr) auto;
+      column-gap: 8px;
+      min-height: 29px;
+      padding: 1px 0;
+    }
+
+    .layout-c .c-apps .app-row.slim .app-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+    }
+
+    .layout-c .c-apps .app-row.slim .app-icon svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .layout-c .c-apps .app-row.slim .app-name {
+      font-size: 12px;
+    }
+
+    .layout-c .c-apps .app-row.slim .app-time {
+      font-size: 10.5px;
+    }
+
+    .layout-c .c-week .bars {
+      height: 86px;
+    }
+
+    .layout-c .c-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .layout-c .c-metrics .section-head {
+      margin-bottom: 0;
+    }
+
+    .layout-c .c-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .layout-c .c-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 9px 9px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.56);
+      background: rgba(255, 255, 255, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .layout-c .c-metric-label {
+      color: var(--ink-2);
+      font-size: 10px;
+      line-height: 1.2;
+    }
+
+    .layout-c .c-metric-val {
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .layout-c .c-meter {
+      height: 3px;
+      margin-top: 1px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(20, 25, 35, 0.08);
+    }
+
+    .layout-c .c-meter > i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+    }
+  </style>
+</head>
+<body class="layout-c">
+  <nav class="demo-nav demo-chrome" aria-label="演示导航">
+    <a class="demo-back" href="index.html">← 全部方案</a>
+    <span class="demo-crumb">方案 C · 贴边竖栏</span>
+  </nav>
+
+  <div class="stage">
+    <section class="widget widget-c" id="widgetC" data-min-width="330" data-min-height="590" aria-label="程序小桌面，方案 C 贴边竖栏">
+      <header class="widget-head">
+        <div class="head-copy">
+          <h1 class="widget-title">程序小桌面</h1>
+          <p class="widget-sub"><span data-date>12月16日 周三</span> · 已自动保存</p>
+        </div>
+        <div class="head-actions">
+          <button class="icon-btn" type="button" data-collapse aria-label="收起面板" aria-expanded="true" title="收起面板">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="widget-body c-body">
+        <section class="c-hero" aria-label="今日使用概览">
+          <div class="c-hero-copy">
+            <span class="c-kicker"><span class="dot" aria-hidden="true"></span>今日已记录</span>
+            <div class="c-total" aria-label="今日已使用 5 小时 24 分">
+              <span>5</span><span class="c-unit">小时</span><span>24</span><span class="c-unit">分</span>
+            </div>
+          </div>
+          <div class="c-memory" id="ringMountC"></div>
+        </section>
+
+        <section class="c-apps" aria-labelledby="c-apps-title">
+          <div class="section-head">
+            <h2 class="section-title" id="c-apps-title">今日程序</h2>
+            <span class="section-meta">6 个</span>
+          </div>
+          <div id="sideApps" class="app-list"></div>
+        </section>
+
+        <section class="c-week" aria-labelledby="c-week-title">
+          <div class="section-head">
+            <h2 class="section-title" id="c-week-title">7 日使用对比</h2>
+            <span class="section-meta" data-week-average>日均 4 小时 29 分</span>
+          </div>
+          <div id="sideBars" class="bars" role="img" aria-label="最近 7 天每日使用时长柱状图"></div>
+        </section>
+
+        <section class="c-metrics" aria-labelledby="c-metrics-title">
+          <div class="section-head">
+            <h2 class="section-title" id="c-metrics-title">其他指标</h2>
+            <span class="section-meta">实时</span>
+          </div>
+
+          <div class="c-metric-grid">
+            <div class="c-metric">
+              <span class="c-metric-label">CPU</span>
+              <strong class="c-metric-val">18%</strong>
+              <div class="c-meter" aria-hidden="true"><i style="width:18%;background:var(--blue)"></i></div>
+            </div>
+            <div class="c-metric">
+              <span class="c-metric-label">GPU</span>
+              <strong class="c-metric-val">12%</strong>
+              <div class="c-meter" aria-hidden="true"><i style="width:12%;background:var(--violet)"></i></div>
+            </div>
+            <div class="c-metric">
+              <span class="c-metric-label">磁盘</span>
+              <strong class="c-metric-val">23%</strong>
+              <div class="c-meter" aria-hidden="true"><i style="width:23%;background:var(--orange)"></i></div>
+            </div>
+          </div>
+
+          <button class="opt-btn btn-full" type="button" data-optimize>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="8" width="8" height="8" rx="1.8"/>
+              <path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/>
+            </svg>
+            <span class="opt-label">快速优化内存</span>
+          </button>
+        </section>
+      </div>
+
+      <div class="resize-grip" title="拖动缩放（双击复位）" aria-hidden="true"></div>
+    </section>
+  </div>
+
+  <p class="demo-note demo-chrome">布局演示 · 数据为示意 · 可体验收起、拖动缩放与“快速优化内存”</p>
+
+  <script src="assets/demo.js"></script>
+  <script>
+    document.getElementById('ringMountC').innerHTML = Demo.ringHTML();
+    Demo.mountApps('#sideApps', { slim: true, compactTime: true });
+    Demo.mountWeekBars('#sideBars');
+    Demo.init('#widgetC');
+  </script>
+</body>
+</html>

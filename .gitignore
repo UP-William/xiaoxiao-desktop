@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+app/node_modules/
+
+# Generated builds and local portable installs
+app/dist/
+dist/
+小小桌面/
+
+# Local runtime data, screenshots and test backups
+*.log
+app/test/*
+!app/test/usage.test.js
+!app/test/helper.test.js
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.tmp

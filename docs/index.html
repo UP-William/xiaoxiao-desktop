@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>程序小桌面 · 布局方案</title>
+  <link rel="stylesheet" href="assets/demo.css">
+  <link rel="stylesheet" href="assets/gallery.css">
+</head>
+<body class="gallery-page">
+  <div class="gallery-shell">
+    <header class="gallery-top">
+      <div class="g-brand">
+        <span class="g-brand-orb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="5" width="16" height="14" rx="3"/>
+            <path d="M4 9.5h16M8 7.2h.01M10.2 7.2h.01"/>
+            <path d="M8 14h3M8 16.5h5"/>
+          </svg>
+        </span>
+        <span>程序小桌面</span>
+        <span class="g-brand-sub">Layout Studies</span>
+      </div>
+      <span class="g-top-chip"><span class="dot" aria-hidden="true"></span>4 个布局方案 · 待选择</span>
+    </header>
+
+    <div class="g-upgrade">
+      <span>已按你选的 D 做了三款玻璃新 Demo：清透玻璃 / 柔雾奶油 / 虹彩玻璃，含缩高两态与运行、7 天、设置三个界面。</span>
+      <a href="glass/index.html">查看 D 玻璃方案 →</a>
+    </div>
+
+    <section class="g-hero" aria-labelledby="hero-title">
+      <div>
+        <p class="g-eyebrow">4 个前端布局 Demo</p>
+        <h1 id="hero-title">程序小桌面，<br><span>选一款你喜欢的布局。</span></h1>
+        <p class="g-hero-desc">
+          四款 Apple 风格毛玻璃布局，展示同一套功能：正在运行的程序与使用时长、当日记忆、
+          7 日使用对比、右侧系统指标，以及一个“快速优化内存”按钮。每张预览图都可以点开，
+          进入可交互的 Demo 页面。
+        </p>
+        <div class="g-hero-chips" aria-label="共同功能">
+          <span class="g-chip">运行程序 · 使用时长</span>
+          <span class="g-chip">当日记忆</span>
+          <span class="g-chip">7 日对比</span>
+          <span class="g-chip">可收起 / 缩放</span>
+          <span class="g-chip">系统指标 &amp; 内存优化</span>
+        </div>
+      </div>
+
+      <aside class="g-pick" aria-labelledby="pick-title">
+        <p class="g-pick-title" id="pick-title">怎么选</p>
+        <ul class="g-pick-list">
+          <li><b>想一屏看全</b><span>A · 经典双栏</span></li>
+          <li><b>喜欢大数字聚焦</b><span>B · 方形聚光</span></li>
+          <li><b>要贴边省横向空间</b><span>C · 贴边竖栏</span></li>
+          <li><b>平时只留一条信息</b><span>D · 迷你伸缩</span></li>
+        </ul>
+        <p class="g-pick-note">
+          选定后直接回复 <b>A / B / C / D</b>，我再按你选的布局开发真实桌面程序。
+        </p>
+      </aside>
+    </section>
+
+    <section aria-labelledby="layouts-title">
+      <div class="g-section-head">
+        <h2 id="layouts-title">四个方向</h2>
+        <p>点击预览图进入对应的可交互 Demo</p>
+      </div>
+
+      <div class="g-grid">
+        <article class="g-card" aria-labelledby="a-title">
+          <header class="g-card-head">
+            <div class="g-card-id">
+              <span class="g-letter" aria-hidden="true">A</span>
+              <div>
+                <h2 class="g-card-title" id="a-title">经典双栏</h2>
+                <p class="g-card-sub">横向宽幅 · 一屏总览</p>
+              </div>
+            </div>
+            <span class="g-size">780 × 480</span>
+          </header>
+          <div class="g-shot">
+            <a class="g-shot-link" href="a-dashboard.html" aria-label="打开方案 A 经典双栏交互 Demo">
+              <img src="screenshots/a.png" alt="方案 A 经典双栏：左侧程序列表和 7 日柱状图，右侧内存环、优化按钮与 CPU、GPU、磁盘指标" loading="lazy">
+              <span class="g-hint">打开交互 Demo →</span>
+            </a>
+          </div>
+          <p class="g-desc">
+            最稳妥的常规布局。左边程序列表和 7 日趋势，右边固定内存环、优化按钮与
+            CPU / GPU / 磁盘，一屏看到全部信息。
+          </p>
+          <div class="g-foot">
+            <span class="g-tags">横向双栏 · 指标侧栏</span>
+            <a class="g-open" href="a-dashboard.html">打开方案 A →</a>
+          </div>
+        </article>
+
+        <article class="g-card" aria-labelledby="b-title">
+          <header class="g-card-head">
+            <div class="g-card-id">
+              <span class="g-letter" aria-hidden="true">B</span>
+              <div>
+                <h2 class="g-card-title" id="b-title">方形聚光</h2>
+                <p class="g-card-sub">方形卡片 · 大数字聚焦</p>
+              </div>
+            </div>
+            <span class="g-size">540 × 570</span>
+          </header>
+          <div class="g-shot">
+            <a class="g-shot-link" href="b-spotlight.html" aria-label="打开方案 B 方形聚光交互 Demo">
+              <img src="screenshots/b.png" alt="方案 B 方形聚光：顶部大号今日使用时长，左侧程序列表与柱状图，右侧内存和指标卡片" loading="lazy">
+              <span class="g-hint">打开交互 Demo →</span>
+            </a>
+          </div>
+          <p class="g-desc">
+            更接近桌面小组件的方形比例。顶部用大数字突出今日总时长，程序列表、趋势、
+            内存和指标拆成两个模块化卡片。
+          </p>
+          <div class="g-foot">
+            <span class="g-tags">方形卡片 · Hero 大数字</span>
+            <a class="g-open" href="b-spotlight.html">打开方案 B →</a>
+          </div>
+        </article>
+
+        <article class="g-card" aria-labelledby="c-title">
+          <header class="g-card-head">
+            <div class="g-card-id">
+              <span class="g-letter" aria-hidden="true">C</span>
+              <div>
+                <h2 class="g-card-title" id="c-title">贴边竖栏</h2>
+                <p class="g-card-sub">窄而高 · 适合常驻屏幕侧边</p>
+              </div>
+            </div>
+            <span class="g-size">360 × 660</span>
+          </header>
+          <div class="g-shot">
+            <a class="g-shot-link" href="c-sidebar.html" aria-label="打开方案 C 贴边竖栏交互 Demo">
+              <img src="screenshots/c.png" alt="方案 C 贴边竖栏：顶部今日使用时长与内存环，下面依次是程序列表、7 日柱状图、指标和优化按钮" loading="lazy">
+              <span class="g-hint">打开交互 Demo →</span>
+            </a>
+          </div>
+          <p class="g-desc">
+            只占桌面很窄的一条，适合常驻屏幕边缘。今日使用在顶部、内存环在右上，
+            程序、趋势和指标依次向下排列。
+          </p>
+          <div class="g-foot">
+            <span class="g-tags">窄侧栏 · 贴边常驻</span>
+            <a class="g-open" href="c-sidebar.html">打开方案 C →</a>
+          </div>
+        </article>
+
+        <article class="g-card" aria-labelledby="d-title">
+          <header class="g-card-head">
+            <div class="g-card-id">
+              <span class="g-letter" aria-hidden="true">D</span>
+              <div>
+                <h2 class="g-card-title" id="d-title">迷你伸缩</h2>
+                <p class="g-card-sub">可展开 · 可收成迷你条</p>
+              </div>
+            </div>
+            <span class="g-size">720 × 470 ↔ 460 × 96</span>
+          </header>
+          <div class="g-shot">
+            <a class="g-shot-link" id="dShotLink" href="d-compact.html" aria-label="打开方案 D 迷你伸缩交互 Demo">
+              <img id="dShot" src="screenshots/d-expanded.png" alt="方案 D 迷你伸缩：展开状态，包含程序列表、系统指标和 7 日趋势" loading="lazy">
+              <span class="g-hint">打开交互 Demo →</span>
+            </a>
+            <div class="g-state-switch" role="group" aria-label="切换方案 D 的预览状态">
+              <button type="button" data-d-state="expanded" aria-pressed="true">展开</button>
+              <button type="button" data-d-state="compact" aria-pressed="false">迷你条</button>
+            </div>
+          </div>
+          <p class="g-desc">
+            完整横向面板，一键收起为 460 × 96 迷你条：只保留当前主程序、内存百分比和
+            优化按钮，点击迷你条可再展开。可用右下角按钮切换预览。
+          </p>
+          <div class="g-foot">
+            <span class="g-tags">可展开 · 迷你条常驻</span>
+            <a class="g-open" href="d-compact.html">打开方案 D →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="gallery-footer">
+      <p>
+        <strong>演示说明：</strong>所有程序列表、使用时长、内存 / CPU / GPU 数值以及“优化内存”的结果
+        都是前端模拟数据，不会读取或修改你的真实系统。接入真实 Windows API 的工作会在你选定布局后开始。
+      </p>
+      <span>4 个方案 · 同一套视觉语言</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const image = document.getElementById('dShot');
+      const link = document.getElementById('dShotLink');
+      if (!image || !link) return;
+
+      const states = {
+        expanded: {
+          src: 'screenshots/d-expanded.png',
+          href: 'd-compact.html',
+          alt: '方案 D 迷你伸缩：展开状态，包含程序列表、系统指标和 7 日趋势',
+          label: '打开方案 D 迷你伸缩交互 Demo',
+        },
+        compact: {
+          src: 'screenshots/d-compact.png',
+          href: 'd-compact.html?compact=1',
+          alt: '方案 D 迷你伸缩：迷你条状态，显示当前程序、内存 75% 与优化按钮',
+          label: '打开方案 D 迷你伸缩交互 Demo，以迷你条状态打开',
+        },
+      };
+
+      const buttons = Array.from(document.querySelectorAll('[data-d-state]'));
+
+      function setState(state) {
+        const next = states[state];
+        if (!next) return;
+        image.src = next.src;
+        image.alt = next.alt;
+        link.href = next.href;
+        link.setAttribute('aria-label', next.label);
+        buttons.forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.dState === state));
+        });
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => setState(button.dataset.dState));
+      });
+    })();
+  </script>
+</body>
+</html>

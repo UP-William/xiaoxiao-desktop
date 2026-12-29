@@ -1,0 +1,609 @@
+/* Real desktop integration for the final D glass widget. */
+
+html {
+  background: transparent !important;
+}
+
+body.app-window {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+  background: transparent !important;
+  background-attachment: initial;
+  user-select: none;
+  cursor: default;
+}
+
+body.app-window::before {
+  display: none;
+}
+
+/* Opaque base layer controlled by the bottom transparency setting. */
+.g-underlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: rgb(var(--solid-rgb, 238, 243, 255));
+  opacity: var(--solid-alpha, 0);
+  pointer-events: none;
+  transition: opacity 0.18s ease, background-color 0.18s ease;
+}
+
+body.app-window .g-widget {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  transition: none;
+}
+
+/* Dragging is handled by pointer events in app.js so controls stay clickable. */
+
+body.is-dragging,
+body.is-dragging * {
+  cursor: grabbing !important;
+}
+
+/* System rail feedback. */
+
+.g-rail-head span.is-error {
+  color: #ff453a;
+}
+
+/* App list needs to hold more than the six demo rows. */
+
+.g-app-list {
+  gap: 2px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 3px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 25, 35, 0.16) transparent;
+}
+
+.g-app-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.g-app-list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(20, 25, 35, 0.16);
+}
+
+.g-app-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Each running app gets its own more-opaque card so text stays legible over the desktop. */
+.g-app-list .app-row.has-bar {
+  min-height: 30px;
+  padding: 2px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.78));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 4px 10px rgba(31, 48, 92, 0.06);
+  box-sizing: border-box;
+}
+
+.g-app-row {
+  border-radius: 10px;
+}
+
+.g-app-row .app-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g-app-row.is-active .app-name {
+  font-weight: 650;
+}
+
+.g-app-row.is-active .app-time {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.g-empty {
+  display: grid;
+  flex: 1;
+  min-height: 100px;
+  place-items: center;
+  padding: 0 18px;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* Generic app icon for anything the type detector does not know. */
+
+.app-icon.icon-app {
+  color: #fff;
+  background: linear-gradient(135deg, #9b8cff 0%, #5b79ff 100%);
+  box-shadow: 0 6px 14px rgba(91, 121, 255, 0.22);
+}
+
+/* Settings: glass style cards added to the original D layout. */
+
+.g-style-row {
+  align-items: center;
+}
+
+.g-style-options {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.g-style-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 23px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--ink-2);
+  font-size: 11.4px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.g-style-option:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.g-style-option.is-active {
+  border-color: rgba(var(--accent-rgb), 0.48);
+  background: rgba(var(--accent-rgb), 0.15);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.g-style-dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 1px 2px rgba(20, 25, 35, 0.16);
+}
+
+/* Mini bar: let long window titles truncate instead of pushing actions out. */
+
+.g-mini-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 190px;
+}
+
+.g-mini-copy strong,
+.g-mini-copy > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g-mini-actions {
+  flex: none;
+}
+
+/* Toast lives inside the frameless window. */
+
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 40;
+  max-width: calc(100vw - 32px);
+  padding: 7px 13px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(24, 27, 34, 0.9);
+  color: #fff;
+  font-size: 12.6px;
+  line-height: 1.35;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 10px 30px rgba(15, 22, 40, 0.24);
+}
+
+.app-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+body[data-mode="compact"] .app-toast {
+  bottom: 5px;
+  padding: 4px 9px;
+  font-size: 10.8px;
+}
+
+.g-style-option:focus-visible,
+.g-swatch:focus-visible,
+.app-toast:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-style-option,
+  .app-toast {
+    transition: none !important;
+  }
+}
+
+/* Persistence and action feedback. */
+
+.g-saved.is-error {
+  color: #b42318;
+}
+
+.g-saved.is-error .dot {
+  background: #ff453a;
+  box-shadow: 0 0 0 3px rgba(255, 69, 58, 0.14);
+}
+
+.opt-btn:disabled {
+  cursor: default;
+  opacity: 0.65;
+  filter: saturate(0.75);
+}
+
+.app-toast.is-error {
+  background: rgba(160, 35, 32, 0.94);
+}
+
+/* Real app rows have an inline status next to the app name. */
+
+.g-app-row .app-info {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.g-app-row .app-name {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.g-app-row .app-meta {
+  display: inline;
+  flex: none;
+  margin-top: 0;
+}
+
+/* 0.5s mode transition: hide the content until the window settles. */
+
+body.is-mode-animating .g-full,
+body.is-mode-animating .g-mini {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+body.is-mode-animating .app-toast {
+  opacity: 0 !important;
+}
+
+/* Custom software avatar and its settings row. */
+
+.g-brand-mark.has-avatar > svg {
+  display: none;
+}
+
+.g-brand-avatar,
+.g-mini-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.g-brand-avatar[hidden] {
+  display: none;
+}
+
+.g-avatar-row {
+  gap: 7px;
+}
+
+.g-avatar-preview {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.g-avatar-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.g-avatar-empty {
+  font-size: 9px;
+  line-height: 1;
+}
+
+.g-avatar-pick,
+.g-avatar-reset {
+  flex: none;
+  height: 24px;
+  padding: 0 9px;
+}
+
+.g-avatar-reset:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.g-settings {
+  gap: 1px;
+}
+
+.g-settings .g-param-row {
+  min-height: 26px;
+}
+
+/* Readability pass: all UI text is pure black; app glyphs keep their contrast. */
+
+.g-widget,
+.g-widget *:not(.app-icon):not(.app-icon *):not(.g-brand-mark):not(.g-brand-mark *) {
+  color: #000 !important;
+}
+
+.g-widget .app-icon,
+.g-widget .app-icon *,
+.g-widget .g-brand-mark,
+.g-widget .g-brand-mark * {
+  color: #fff !important;
+}
+
+/* Toast sits outside the widget; pair black text with a light surface. */
+
+.app-toast,
+.app-toast.is-error {
+  color: #000 !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 8px 26px rgba(15, 22, 40, 0.16) !important;
+}
+
+.app-toast.is-error {
+  background: #ffe8e5 !important;
+}
+
+/* Keep one silhouette across sizes; let the window frames drive resizing directly. */
+
+body.app-window .g-widget,
+body.app-window .g-widget.is-compact {
+  border-radius: var(--glass-radius, 30px) !important;
+  transition: none !important;
+}
+
+/* Custom avatars use the same icon boxes as the default artwork in both states. */
+
+body.app-window .g-brand-mark,
+body.app-window .g-mini-icon {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+body.app-window .g-mini-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.app-window .g-brand-avatar,
+body.app-window .g-mini-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ---------- Edge dock + halved compact bar ---------- */
+
+.g-side {
+  display: none;
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 0;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+}
+
+body[data-mode="compact"][data-dock="left"] .g-side,
+body[data-mode="compact"][data-dock="right"] .g-side {
+  display: flex;
+}
+
+body[data-mode="compact"][data-dock="left"] .g-mini,
+body[data-mode="compact"][data-dock="right"] .g-mini {
+  display: none !important;
+}
+
+body.is-mode-animating .g-side {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.g-side-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.g-side-icon .app-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+}
+
+.g-side-icon .app-icon svg {
+  width: 11px;
+  height: 11px;
+}
+
+body.app-window .g-side-icon .g-mini-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+}
+
+.g-side-label {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 110px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.g-side-mem {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.g-side-mem strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.g-side-mem small {
+  color: var(--ink);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.g-side-expand {
+  width: 22px !important;
+  height: 22px !important;
+  min-height: 0 !important;
+  flex: none;
+  padding: 0 !important;
+  border-radius: 7px !important;
+}
+
+.g-side-expand svg {
+  width: 12px;
+  height: 12px;
+}
+
+body[data-dock="right"] .g-side-expand svg {
+  transform: rotate(180deg);
+}
+
+body.app-window .g-mini {
+  gap: 5px;
+  padding: 0 5px 0 7px;
+}
+
+body.app-window .g-mini .g-mini-copy {
+  flex: 1 1 auto;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 5px;
+  max-width: none;
+  min-width: 0;
+}
+
+body.app-window .g-mini .g-mini-actions {
+  gap: 4px;
+}
+
+body.app-window .g-mini .g-mini-mem {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 1px;
+}
+
+body.app-window .g-mini .g-mini-mem em {
+  display: none;
+}
+
+body.app-window .g-mini .g-mini-mem strong {
+  font-size: 16px;
+  line-height: 1;
+}
+
+body.app-window .g-mini .opt-btn--icon,
+body.app-window .g-mini .icon-btn {
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 8px;
+}
+
+body.app-window .g-mini .opt-btn--icon svg,
+body.app-window .g-mini .icon-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Windows enforces a small minimum window height; keep the visible glass
+   exactly half the old 60px strip by leaving the enforced extra pixels clear. */
+body.app-window[data-mode="compact"]:not(.is-mode-animating):not([data-dock="left"]):not([data-dock="right"]) .g-widget.is-compact {
+  top: 4px;
+  height: 30px;
+}

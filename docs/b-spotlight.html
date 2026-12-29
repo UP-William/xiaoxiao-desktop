@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方案 B · 方形聚光 | 程序小桌面</title>
+  <script>if (new URLSearchParams(location.search).has('bare')) document.documentElement.classList.add('bare');</script>
+  <link rel="stylesheet" href="assets/demo.css">
+  <style>
+    .layout-b .widget-b {
+      --w: 540px;
+      --h: 570px;
+    }
+
+    .layout-b .spot-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 174px;
+      gap: 16px;
+      min-height: 0;
+      padding: 4px 22px 18px;
+    }
+
+    .layout-b .spot-left,
+    .layout-b .spot-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+      overflow: auto;
+      scrollbar-width: none;
+    }
+
+    .layout-b .spot-left::-webkit-scrollbar,
+    .layout-b .spot-right::-webkit-scrollbar {
+      display: none;
+    }
+
+    .layout-b .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 2px 0 0;
+    }
+
+    .layout-b .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .layout-b .hero-meta {
+      color: var(--ink-3);
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+
+    .layout-b .hero-time {
+      display: flex;
+      align-items: baseline;
+      gap: 0;
+      margin-top: 1px;
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.055em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .layout-b .hero-unit {
+      margin: 0 10px 0 4px;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .layout-b .hero-unit:last-child {
+      margin-right: 0;
+    }
+
+    .layout-b .hero-foot {
+      margin: 2px 0 0;
+      color: var(--ink-3);
+      font-size: 10.5px;
+      line-height: 1.3;
+    }
+
+    .layout-b .apps-block {
+      min-height: 0;
+    }
+
+    .layout-b .app-row.slim {
+      min-height: 29px;
+      padding: 1px 0;
+    }
+
+    .layout-b .week-block .bars {
+      height: 78px;
+    }
+
+    .layout-b .panel {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      background: rgba(255, 255, 255, 0.36);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+    }
+
+    .layout-b .memory-panel {
+      flex: 1.35;
+      align-items: center;
+    }
+
+    .layout-b .panel-head {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .layout-b .ring-wrap {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      --ring-size: 112px;
+    }
+
+    .layout-b .memory-panel .opt-btn {
+      width: 100%;
+    }
+
+    .layout-b .panel-foot {
+      color: var(--ink-3);
+      font-size: 10px;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .layout-b .metrics-panel {
+      flex: 0.9;
+    }
+
+    .layout-b .metrics-panel .metric {
+      padding: 7px 0;
+    }
+
+    .layout-b .metrics-panel .metric:first-child {
+      padding-top: 3px;
+    }
+
+    .layout-b .metrics-panel .metric:last-child {
+      padding-bottom: 1px;
+    }
+  </style>
+</head>
+<body class="layout-b">
+  <nav class="demo-nav demo-chrome" aria-label="演示导航">
+    <a class="demo-back" href="index.html">← 全部方案</a>
+    <span class="demo-crumb">方案 B · 方形聚光</span>
+  </nav>
+
+  <div class="stage">
+    <section class="widget widget-b" id="widgetB" data-min-width="480" data-min-height="505" aria-label="程序小桌面，方案 B 方形聚光">
+      <header class="widget-head">
+        <div class="head-copy">
+          <h1 class="widget-title">程序小桌面</h1>
+          <p class="widget-sub"><span data-date>12月16日 周三</span> · 6 个程序正在运行</p>
+        </div>
+        <div class="head-actions">
+          <button class="icon-btn" type="button" data-collapse aria-label="收起面板" aria-expanded="true" title="收起面板">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="widget-body spot-body">
+        <div class="spot-left">
+          <section class="hero" aria-label="今日使用概览">
+            <div class="hero-top">
+              <span class="pill"><span class="dot" aria-hidden="true"></span>今日已记录</span>
+              <span class="hero-meta">6 个程序</span>
+            </div>
+            <div class="hero-time" aria-label="今日已使用 5 小时 24 分">
+              <span>5</span><span class="hero-unit">小时</span><span>24</span><span class="hero-unit">分</span>
+            </div>
+            <p class="hero-foot">数据自动保存在本机 · 最近 7 天已归档</p>
+          </section>
+
+          <section class="apps-block" aria-labelledby="b-apps-title">
+            <div class="section-head">
+              <h2 class="section-title" id="b-apps-title">今日程序</h2>
+              <span class="section-meta">按使用时长</span>
+            </div>
+            <div id="spotApps" class="app-list"></div>
+          </section>
+
+          <section class="week-block" aria-labelledby="b-week-title">
+            <div class="section-head">
+              <h2 class="section-title" id="b-week-title">7 日使用对比</h2>
+              <span class="section-meta" data-week-average>日均 4 小时 29 分</span>
+            </div>
+            <div id="spotBars" class="bars" role="img" aria-label="最近 7 天每日使用时长柱状图"></div>
+          </section>
+        </div>
+
+        <aside class="spot-right" aria-label="系统状态">
+          <section class="panel memory-panel" aria-labelledby="b-memory-title">
+            <div class="panel-head">
+              <h2 class="section-title" id="b-memory-title">内存</h2>
+              <span class="section-meta" data-mem-gb>11.8 / 15.7 GB</span>
+            </div>
+            <div class="ring-wrap" id="ringMountB"></div>
+            <button class="opt-btn btn-full" type="button" data-optimize>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="8" width="8" height="8" rx="1.8"/>
+                <path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/>
+              </svg>
+              <span class="opt-label">快速优化内存</span>
+            </button>
+            <span class="panel-foot" data-mem-free>可用 3.9 GB</span>
+          </section>
+
+          <section class="panel metrics-panel" aria-labelledby="b-metrics-title">
+            <div class="panel-head">
+              <h2 class="section-title" id="b-metrics-title">其他指标</h2>
+              <span class="section-meta">实时</span>
+            </div>
+            <div class="metric-list">
+              <div class="metric">
+                <span class="metric-name">CPU</span>
+                <div class="metric-track" aria-hidden="true"><i style="--v:18%;--tone:var(--blue)"></i></div>
+                <span class="metric-val">18%</span>
+              </div>
+              <div class="metric">
+                <span class="metric-name">GPU</span>
+                <div class="metric-track" aria-hidden="true"><i style="--v:12%;--tone:var(--violet)"></i></div>
+                <span class="metric-val">12%</span>
+              </div>
+              <div class="metric">
+                <span class="metric-name">磁盘</span>
+                <div class="metric-track" aria-hidden="true"><i style="--v:23%;--tone:var(--orange)"></i></div>
+                <span class="metric-val">23%</span>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <div class="resize-grip" title="拖动缩放（双击复位）" aria-hidden="true"></div>
+    </section>
+  </div>
+
+  <p class="demo-note demo-chrome">布局演示 · 数据为示意 · 可体验收起、拖动缩放与“快速优化内存”</p>
+
+  <script src="assets/demo.js"></script>
+  <script>
+    document.getElementById('ringMountB').innerHTML = Demo.ringHTML();
+    Demo.mountApps('#spotApps', { slim: true, compactTime: true });
+    Demo.mountWeekBars('#spotBars');
+    Demo.init('#widgetB');
+  </script>
+</body>
+</html>

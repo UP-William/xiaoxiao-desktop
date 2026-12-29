@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D2 · 柔雾奶油 | 程序小桌面</title>
+  <link rel="stylesheet" href="../assets/demo.css">
+  <link rel="stylesheet" href="glass.css">
+  <script>
+    if (new URLSearchParams(location.search).has('bare')) {
+      document.documentElement.classList.add('bare');
+    }
+  </script>
+</head>
+<body class="glass-page theme theme-cream" data-theme="cream">
+  <nav class="demo-nav demo-chrome">
+    <a class="demo-back" href="index.html">← 玻璃方案总览</a>
+    <span class="demo-crumb">D2 · 柔雾奶油</span>
+  </nav>
+
+  <main class="stage">
+    <div id="glassMount"></div>
+  </main>
+
+  <p class="demo-note demo-chrome">D2 柔雾奶油 · 最大化 720×280 / 缩小化 460×60；点击标签切换运行、7 天和设置；右上角可收起。</p>
+
+  <script src="../assets/demo.js"></script>
+  <script src="glass.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "program-desktop",
+  "productName": "小小桌面",
+  "version": "2.0.0",
+  "description": "程序使用时长监视与系统状态桌面小组件",
+  "main": "src/main.js",
+  "private": true,
+  "author": "小小桌面",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/usage.test.js test/helper.test.js",
+    "package": "node scripts/package.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.7.0"
+  }
+}

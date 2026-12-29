@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方案 A · 经典双栏 | 程序小桌面</title>
+  <script>if (new URLSearchParams(location.search).has('bare')) document.documentElement.classList.add('bare');</script>
+  <link rel="stylesheet" href="assets/demo.css">
+  <style>
+    .layout-a .widget-a {
+      --w: 780px;
+      --h: 480px;
+    }
+
+    .layout-a .console-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(236px, 0.85fr);
+      min-height: 0;
+    }
+
+    .layout-a .console-main {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+      overflow: auto;
+      padding: 6px 22px 16px;
+      scrollbar-width: none;
+    }
+
+    .layout-a .console-main::-webkit-scrollbar {
+      display: none;
+    }
+
+    .layout-a .app-row {
+      padding: 1px 0;
+    }
+
+    .layout-a .week-section .bars {
+      height: 96px;
+    }
+
+    .layout-a .console-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+      overflow: auto;
+      padding: 6px 20px 16px;
+      border-left: 1px solid rgba(20, 25, 35, 0.07);
+      scrollbar-width: none;
+    }
+
+    .layout-a .console-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .layout-a .rail-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .layout-a .memory-core {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 0;
+    }
+
+    .layout-a .ring-mount {
+      display: flex;
+      justify-content: center;
+      --ring-size: 112px;
+    }
+
+    .layout-a .memory-sub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--ink-2);
+      font-size: 10.5px;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .layout-a .memory-sub [data-mem-free] {
+      color: var(--ink-3);
+      font-size: 10px;
+    }
+
+    .layout-a .metric-list {
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body class="layout-a">
+  <nav class="demo-nav demo-chrome" aria-label="演示导航">
+    <a class="demo-back" href="index.html">← 全部方案</a>
+    <span class="demo-crumb">方案 A · 经典双栏</span>
+  </nav>
+
+  <div class="stage">
+    <section class="widget widget-a" id="widgetA" data-min-width="700" data-min-height="430" aria-label="程序小桌面，方案 A 经典双栏">
+      <header class="widget-head">
+        <div class="head-copy">
+          <h1 class="widget-title">程序小桌面</h1>
+          <p class="widget-sub">
+            <span data-date>12月16日 周三</span> · 今日已记录
+            <span data-today-duration>5 小时 24 分</span>
+          </p>
+        </div>
+        <div class="head-actions">
+          <span class="pill"><span class="dot" aria-hidden="true"></span>已自动保存</span>
+          <button class="icon-btn" type="button" data-collapse aria-label="收起面板" aria-expanded="true" title="收起面板">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="widget-body console-body">
+        <div class="console-main">
+          <section class="apps-section" aria-labelledby="a-apps-title">
+            <div class="section-head">
+              <h2 class="section-title" id="a-apps-title">今日程序使用</h2>
+              <span class="section-meta">6 个程序</span>
+            </div>
+            <div id="appList" class="app-list"></div>
+          </section>
+
+          <section class="week-section" aria-labelledby="a-week-title">
+            <div class="section-head">
+              <h2 class="section-title" id="a-week-title">7 日使用对比</h2>
+              <span class="section-meta" data-week-average>日均 4 小时 29 分</span>
+            </div>
+            <div id="weekBars" class="bars" role="img" aria-label="最近 7 天每日使用时长柱状图"></div>
+          </section>
+        </div>
+
+        <aside class="console-rail" aria-label="系统状态">
+          <div class="rail-head">
+            <h2 class="section-title">系统状态</h2>
+            <span class="section-meta">实时</span>
+          </div>
+
+          <div class="memory-core">
+            <div class="ring-mount" id="ringMount"></div>
+            <div class="memory-sub">
+              <span data-mem-gb>11.8 / 15.7 GB</span>
+              <span data-mem-free>可用 3.9 GB</span>
+            </div>
+          </div>
+
+          <button class="opt-btn btn-full" type="button" data-optimize>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="8" width="8" height="8" rx="1.8"/>
+              <path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/>
+            </svg>
+            <span class="opt-label">快速优化内存</span>
+          </button>
+
+          <div class="metric-list" aria-label="其他系统指标">
+            <div class="metric">
+              <span class="metric-name">CPU</span>
+              <div class="metric-track" aria-hidden="true"><i style="--v:18%;--tone:var(--blue)"></i></div>
+              <span class="metric-val">18%</span>
+            </div>
+            <div class="metric">
+              <span class="metric-name">GPU</span>
+              <div class="metric-track" aria-hidden="true"><i style="--v:12%;--tone:var(--violet)"></i></div>
+              <span class="metric-val">12%</span>
+            </div>
+            <div class="metric">
+              <span class="metric-name">磁盘</span>
+              <div class="metric-track" aria-hidden="true"><i style="--v:23%;--tone:var(--orange)"></i></div>
+              <span class="metric-val">23%</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="resize-grip" title="拖动缩放（双击复位）" aria-hidden="true"></div>
+    </section>
+  </div>
+
+  <p class="demo-note demo-chrome">布局演示 · 数据为示意 · 可体验收起、拖动缩放与“快速优化内存”</p>
+
+  <script src="assets/demo.js"></script>
+  <script>
+    document.getElementById('ringMount').innerHTML = Demo.ringHTML();
+    Demo.mountApps('#appList', { bar: true, meta: true });
+    Demo.mountWeekBars('#weekBars');
+    Demo.init('#widgetA');
+  </script>
+</body>
+</html>

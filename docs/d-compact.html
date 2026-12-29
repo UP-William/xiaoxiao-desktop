@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方案 D · 迷你伸缩 | 程序小桌面</title>
+  <script>if (new URLSearchParams(location.search).has('bare')) document.documentElement.classList.add('bare');</script>
+  <link rel="stylesheet" href="assets/demo.css">
+  <style>
+    .layout-d .widget-d {
+      width: 720px;
+      height: 470px;
+      transition: width 0.42s cubic-bezier(0.32, 0.72, 0, 1),
+        height 0.42s cubic-bezier(0.32, 0.72, 0, 1), border-radius 0.42s ease;
+    }
+
+    .layout-d .widget-d.is-compact {
+      width: 460px;
+      height: 96px;
+      border-radius: 26px;
+    }
+
+    .layout-d .compact-hud {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      height: 100%;
+      padding: 0 16px;
+      cursor: pointer;
+    }
+
+    .layout-d .widget-d.is-compact .compact-hud {
+      display: flex;
+    }
+
+    .layout-d .widget-d.is-compact .full-hud {
+      display: none;
+    }
+
+    .layout-d .full-hud {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .layout-d .compact-icon {
+      display: flex;
+      flex: none;
+    }
+
+    .layout-d .compact-app {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+      min-width: 0;
+    }
+
+    .layout-d .compact-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .layout-d .compact-copy strong {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .layout-d .compact-copy span {
+      color: var(--ink-2);
+      font-size: 10.5px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .layout-d .compact-spark {
+      flex: 1;
+      min-width: 64px;
+      height: 26px;
+      justify-content: center;
+      padding: 0 2px;
+    }
+
+    .layout-d .compact-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+    }
+
+    .layout-d .compact-mem {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      line-height: 1;
+    }
+
+    .layout-d .compact-mem-label {
+      color: var(--ink-3);
+      font-size: 9.5px;
+    }
+
+    .layout-d .compact-mem-val {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .layout-d .d-body {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 10px;
+      min-height: 0;
+      overflow: auto;
+      padding: 4px 22px 16px;
+      scrollbar-width: none;
+    }
+
+    .layout-d .d-body::-webkit-scrollbar {
+      display: none;
+    }
+
+    .layout-d .d-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(210px, 0.75fr);
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .layout-d .d-apps {
+      min-height: 0;
+      overflow: auto;
+      scrollbar-width: none;
+    }
+
+    .layout-d .d-apps::-webkit-scrollbar {
+      display: none;
+    }
+
+    .layout-d .d-apps .app-row {
+      padding: 1px 0;
+    }
+
+    .layout-d .d-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+      overflow: auto;
+      padding-left: 16px;
+      border-left: 1px solid rgba(20, 25, 35, 0.07);
+      scrollbar-width: none;
+    }
+
+    .layout-d .d-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .layout-d .d-rail .rail-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .layout-d .d-memory {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 1px 0;
+    }
+
+    .layout-d .d-ring {
+      --ring-size: 86px;
+      flex: none;
+      display: flex;
+    }
+
+    .layout-d .d-memory-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: var(--ink-2);
+      font-size: 10.5px;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .layout-d .d-memory-copy [data-mem-free] {
+      color: var(--ink-3);
+      font-size: 10px;
+    }
+
+    .layout-d .d-rail .metric {
+      padding: 4px 0;
+    }
+
+    .layout-d .d-week .bars {
+      height: 84px;
+    }
+  </style>
+</head>
+<body class="layout-d">
+  <nav class="demo-nav demo-chrome" aria-label="演示导航">
+    <a class="demo-back" href="index.html">← 全部方案</a>
+    <span class="demo-crumb">方案 D · 迷你伸缩</span>
+  </nav>
+
+  <div class="stage">
+    <section class="widget widget-d" id="widgetD" aria-label="程序小桌面，方案 D 迷你伸缩">
+      <div class="compact-hud" id="compactHud" title="点击展开程序小桌面">
+        <div class="compact-app">
+          <span class="compact-icon" id="compactIcon"></span>
+          <div class="compact-copy">
+            <strong>VS Code</strong>
+            <span>今日 2h 08m</span>
+          </div>
+        </div>
+
+        <div class="compact-spark spark" id="compactSpark" aria-hidden="true"></div>
+
+        <div class="compact-actions">
+          <div class="compact-mem">
+            <span class="compact-mem-label">内存</span>
+            <strong class="compact-mem-val"><span data-mem-pct>75</span>%</strong>
+          </div>
+          <button class="opt-btn opt-btn--icon" type="button" data-optimize title="快速优化内存" aria-label="快速优化内存">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="8" width="8" height="8" rx="1.8"/>
+              <path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/>
+            </svg>
+          </button>
+          <button class="icon-btn" type="button" data-expand aria-label="展开程序小桌面" aria-expanded="false" title="展开">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="full-hud">
+        <header class="widget-head">
+          <div class="head-copy">
+            <h1 class="widget-title">程序小桌面</h1>
+            <p class="widget-sub">
+              <span data-date>12月16日 周三</span> · 今日已记录
+              <span data-today-duration>5 小时 24 分</span>
+            </p>
+          </div>
+          <div class="head-actions">
+            <span class="pill"><span class="dot" aria-hidden="true"></span>已自动保存</span>
+            <button class="icon-btn" type="button" data-minimize aria-label="收起为迷你条" aria-expanded="true" title="收起为迷你条">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="widget-body d-body">
+          <div class="d-top">
+            <div class="d-apps">
+              <div class="section-head">
+                <h2 class="section-title">今日程序使用</h2>
+                <span class="section-meta">6 个程序</span>
+              </div>
+              <div id="dApps" class="app-list"></div>
+            </div>
+
+            <aside class="d-rail" aria-label="系统状态">
+              <div class="rail-head">
+                <h2 class="section-title">系统状态</h2>
+                <span class="section-meta">实时</span>
+              </div>
+
+              <div class="d-memory">
+                <div class="d-ring" id="ringMountD"></div>
+                <div class="d-memory-copy">
+                  <span data-mem-gb>11.8 / 15.7 GB</span>
+                  <span data-mem-free>可用 3.9 GB</span>
+                </div>
+              </div>
+
+              <button class="opt-btn btn-full" type="button" data-optimize>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="8" y="8" width="8" height="8" rx="1.8"/>
+                  <path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/>
+                </svg>
+                <span class="opt-label">快速优化内存</span>
+              </button>
+
+              <div class="metric-list">
+                <div class="metric">
+                  <span class="metric-name">CPU</span>
+                  <div class="metric-track" aria-hidden="true"><i style="--v:18%;--tone:var(--blue)"></i></div>
+                  <span class="metric-val">18%</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-name">GPU</span>
+                  <div class="metric-track" aria-hidden="true"><i style="--v:12%;--tone:var(--violet)"></i></div>
+                  <span class="metric-val">12%</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-name">磁盘</span>
+                  <div class="metric-track" aria-hidden="true"><i style="--v:23%;--tone:var(--orange)"></i></div>
+                  <span class="metric-val">23%</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <section class="d-week" aria-labelledby="d-week-title">
+            <div class="section-head">
+              <h2 class="section-title" id="d-week-title">7 日使用对比</h2>
+              <span class="section-meta" data-week-average>日均 4 小时 29 分</span>
+            </div>
+            <div id="dBars" class="bars" role="img" aria-label="最近 7 天每日使用时长柱状图"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p class="demo-note demo-chrome">布局演示 · 数据为示意 · 点击迷你条可展开，右上角可收成迷你条</p>
+
+  <script src="assets/demo.js"></script>
+  <script>
+    document.getElementById('compactIcon').innerHTML = Demo.appIcon(Demo.APPS[0]);
+    document.getElementById('ringMountD').innerHTML = Demo.ringHTML();
+    Demo.mountApps('#dApps', { bar: true, meta: true });
+    Demo.mountWeekBars('#dBars');
+    Demo.mountSpark('#compactSpark');
+    Demo.init();
+
+    const widgetD = document.getElementById('widgetD');
+    const compactHud = document.getElementById('compactHud');
+    const expandButton = widgetD.querySelector('[data-expand]');
+    const minimizeButton = widgetD.querySelector('[data-minimize]');
+
+    function setCompact(compact) {
+      widgetD.classList.toggle('is-compact', compact);
+      if (expandButton) expandButton.setAttribute('aria-expanded', String(!compact));
+      if (minimizeButton) minimizeButton.setAttribute('aria-expanded', String(!compact));
+    }
+
+    expandButton.addEventListener('click', (event) => {
+      event.stopPropagation();
+      setCompact(false);
+    });
+
+    minimizeButton.addEventListener('click', () => {
+      setCompact(true);
+    });
+
+    compactHud.addEventListener('click', (event) => {
+      if (event.target.closest('button')) return;
+      setCompact(false);
+    });
+
+    if (new URLSearchParams(location.search).has('compact')) {
+      setCompact(true);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小小桌面</title>
+  <link rel="stylesheet" href="vendor/demo.css">
+  <link rel="stylesheet" href="vendor/glass.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="theme-crystal app-window">
+  <section class="widget g-widget" id="glassWidget" aria-label="小小桌面">
+    <div class="g-underlay" aria-hidden="true"></div>
+    <div class="g-full" id="fullHud">
+      <header class="g-head">
+        <div class="g-brand">
+          <span class="g-brand-mark" id="brandMark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5.2" y="5.2" width="5.4" height="5.4" rx="1.5"></rect>
+              <rect x="13.4" y="5.2" width="5.4" height="5.4" rx="1.5"></rect>
+              <rect x="5.2" y="13.4" width="5.4" height="5.4" rx="1.5"></rect>
+              <rect x="13.4" y="13.4" width="5.4" height="5.4" rx="1.5"></rect>
+            </svg>
+            <img class="g-brand-avatar" id="brandAvatar" alt="" draggable="false" hidden>
+          </span>
+          <div class="g-brand-copy">
+            <h1>小小桌面</h1>
+            <p><span id="dateLabel">今日</span> · 当日记忆</p>
+          </div>
+        </div>
+
+        <div class="g-tabs" role="tablist" aria-label="界面切换">
+          <button type="button" role="tab" id="tab-run" aria-controls="panel-run" aria-selected="true" tabindex="0" data-tab="run">运行</button>
+          <button type="button" role="tab" id="tab-week" aria-controls="panel-week" aria-selected="false" tabindex="-1" data-tab="week">7 天</button>
+          <button type="button" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1" data-tab="settings">设置</button>
+        </div>
+
+        <div class="g-head-actions">
+          <span class="pill g-saved" id="savedPill"><span class="dot" aria-hidden="true"></span><span id="savedText">已保存</span></span>
+          <button class="icon-btn" id="minimizeButton" type="button" data-minimize aria-label="收起为迷你条" aria-expanded="true" title="收起为迷你条">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 15 6-6 6 6"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="g-body">
+        <div class="g-main">
+          <section class="g-panel" id="panel-run" role="tabpanel" aria-labelledby="tab-run" data-panel="run">
+            <div class="g-subhead">
+              <h2>今日程序</h2>
+              <span id="todayDuration">0 分钟</span>
+            </div>
+            <div class="app-list g-app-list" id="runApps"></div>
+          </section>
+
+          <section class="g-panel" id="panel-week" role="tabpanel" aria-labelledby="tab-week" data-panel="week" hidden>
+            <div class="g-subhead">
+              <h2>过去 7 天记忆</h2>
+              <span id="weekAverage">日均 0 分钟</span>
+            </div>
+            <div class="bars g-bars" id="weekBars" role="img" aria-label="最近 7 天每日使用时长柱状图"></div>
+            <div class="g-week-foot">
+              <span>本周总计 <b id="weekTotal">0 分钟</b></span>
+              <span>单日最高 <b id="weekMax">0 分钟</b></span>
+            </div>
+          </section>
+
+          <section class="g-panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" data-panel="settings" hidden>
+            <div class="g-subhead">
+              <h2>外观设置</h2>
+              <button class="g-reset" type="button" id="resetButton" data-reset>恢复默认</button>
+            </div>
+            <div class="g-settings">
+              <div class="g-param-row g-style-row">
+                <span class="g-param-label">玻璃风格</span>
+                <div class="g-style-options" id="themeOptions" role="group" aria-label="玻璃风格"></div>
+              </div>
+              <div class="g-param-row">
+                <span class="g-param-label">玻璃颜色</span>
+                <div class="g-swatches" id="swatches" role="group" aria-label="预设玻璃颜色"></div>
+              </div>
+              <label class="g-param-row" for="opacityRange">
+                <span class="g-param-label">玻璃透明度</span>
+                <input class="g-range" id="opacityRange" type="range" min="0" max="100" step="1" value="65">
+                <span class="g-range-val" id="opacityValue">65%</span>
+              </label>
+              <label class="g-param-row" for="baseOpacityRange">
+                <span class="g-param-label">底板透明度</span>
+                <input class="g-range" id="baseOpacityRange" type="range" min="0" max="100" step="1" value="100" title="0% 为不透明纯色底板，100% 无底板">
+                <span class="g-range-val" id="baseOpacityValue">100%</span>
+              </label>
+              <div class="g-param-row">
+                <span class="g-param-label">窗口置顶</span>
+                <label class="g-switch" title="窗口置顶">
+                  <input id="topmost" type="checkbox">
+                  <span class="g-switch-track" aria-hidden="true"></span>
+                  <span class="sr-only">窗口置顶</span>
+                </label>
+              </div>
+              <div class="g-param-row">
+                <span class="g-param-label">自定义颜色</span>
+                <label class="g-custom-color" title="选择任意玻璃颜色">
+                  <input id="customColor" type="color" aria-label="自定义玻璃颜色" value="#7aa7ff">
+                </label>
+                <span class="g-hex" id="tintHex">#7AA7FF</span>
+              </div>
+              <div class="g-param-row g-avatar-row">
+                <span class="g-param-label">软件头像</span>
+                <span class="g-avatar-preview" id="avatarPreview" aria-hidden="true"></span>
+                <button class="g-style-option g-avatar-pick" id="avatarPick" type="button">选择图片</button>
+                <button class="g-style-option g-avatar-reset" id="avatarReset" type="button" disabled>默认头像</button>
+                <input id="avatarInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="g-rail" aria-label="系统状态">
+          <div class="g-rail-head">
+            <h2>系统状态</h2>
+            <span id="railStatus" title="实时监控">实时</span>
+          </div>
+          <div class="g-memory">
+            <div class="g-ring" id="ringMount"></div>
+            <div class="g-mem-copy">
+              <span id="memGb">暂无数据</span>
+              <span id="memFree">监控连接中</span>
+            </div>
+          </div>
+          <button class="opt-btn g-opt" id="optimizeButton" type="button" data-optimize>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3.5c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7Z"></path>
+              <path d="M19 2.5v3M17.5 4h3"></path>
+            </svg>
+            <span class="opt-label">快速优化内存</span>
+          </button>
+          <div class="metric-list g-metrics">
+            <div class="metric">
+              <span class="metric-name">CPU</span>
+              <div class="metric-track"><i id="cpuBar" style="--v:0%;--tone:#0a84ff"></i></div>
+              <span class="metric-val" id="cpuValue">--</span>
+            </div>
+            <div class="metric">
+              <span class="metric-name">GPU</span>
+              <div class="metric-track"><i id="gpuBar" style="--v:0%;--tone:#af52de"></i></div>
+              <span class="metric-val" id="gpuValue">--</span>
+            </div>
+            <div class="metric">
+              <span class="metric-name">磁盘</span>
+              <div class="metric-track"><i id="diskBar" style="--v:0%;--tone:#ff9f0a"></i></div>
+              <span class="metric-val" id="diskValue">--</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="g-mini" id="miniHud" role="group" aria-label="小小桌面迷你条" aria-hidden="true">
+      <span class="g-mini-icon" id="miniIcon"></span>
+      <div class="g-mini-copy">
+        <strong id="miniAppName">暂无记录</strong>
+        <span>今日 <span id="miniToday">0m</span></span>
+      </div>
+      <div class="g-mini-actions">
+        <span class="g-mini-mem"><em id="miniMemLabel">内存</em><strong><span id="miniMemPct">--</span>%</strong></span>
+        <button class="opt-btn opt-btn--icon" id="miniOptimizeButton" type="button" data-optimize aria-label="快速优化内存" title="快速优化内存">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3.5c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7Z"></path>
+            <path d="M19 2.5v3M17.5 4h3"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="expandButton" type="button" data-expand aria-label="展开小小桌面" title="展开">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="g-side" id="sideHud" role="group" aria-label="小小桌面侧边条" aria-hidden="true">
+      <span class="g-side-icon" id="sideIcon"></span>
+      <span class="g-side-label" id="sideLabel">今日 0m</span>
+      <span class="g-side-mem" aria-label="内存占用"><strong id="sideMemPct">--</strong><small>%</small></span>
+      <button class="icon-btn g-side-expand" id="sideExpandButton" type="button" aria-label="展开小小桌面" title="展开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 6 6 6-6 6"></path>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <div class="app-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/demo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
